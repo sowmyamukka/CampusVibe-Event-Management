@@ -1,0 +1,10 @@
+Backend/node_modules/
+Frontend/college-event-portal/node_modules/
+
+Backend/.env
+Frontend/college-event-portal/.env
+
+Backend/uploads/
+
+dist/
+build/
