@@ -15,7 +15,8 @@ const dashboardRoutes = require("./routes/dashboardRoutes");
 const certificateRoutes = require("./routes/certificateRoutes");
 
 const app = express();
-
+console.log("MONGO_URI =", process.env.MONGO_URI);
+console.log("MONGODB_URI =", process.env.MONGODB_URI);
 // Connect Database
 connectDB();
 
@@ -62,7 +63,12 @@ app.use((req, res) => {
     message: "API Route Not Found",
   });
 });
-
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Server is running",
+  });
+});
 // =========================
 // Global Error Handler
 // =========================
@@ -78,8 +84,22 @@ app.use((err, req, res, next) => {
 // =========================
 // Start Server
 // =========================
+
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+const server = app.listen(PORT, () => {
+  console.log(`
+======================================================
+  🚀 Event Backend Server Running on Port ${PORT}
+  📡 Environment: ${process.env.NODE_ENV || 'development'}
+  🔗 API URL: http://localhost:${PORT}
+  HEALTH CHECK: http://localhost:${PORT}/api/health
+======================================================
+  `);
+});
+
+// Handle unhandled promise rejections gracefully
+process.on('unhandledRejection', (err, promise) => {
+  console.error(`[Unhandled Rejection Error]: ${err.message}`);
 });
